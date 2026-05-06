@@ -1,0 +1,4 @@
+httpx==0.25.1
+pandas
+matplotlib
+numpy

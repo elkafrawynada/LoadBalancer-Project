@@ -1,0 +1,5 @@
+algorithm,total_requests,successful_requests,failed_requests,failure_rate_%,total_ms_mean,total_ms_median,total_ms_p95,total_ms_p99,total_ms_std,queue_wait_ms_mean,queue_wait_ms_median,compute_ms_mean,compute_ms_median,worker_worker-1_count,worker_worker-2_count,worker_worker-3_count
+Round Robin,919,350,569,61.92,240558.9,321175.39,453838.65,462794.37,173576.23,41445.9,47131.41,6526.98,6700.03,117,117,116
+Random,1776,1745,31,1.75,181518.2,189524.47,348390.64,413006.31,96025.07,44301.41,41023.4,6205.27,6206.66,586,584,575
+Least Connections,594,594,0,0.0,191940.7,201156.57,235981.75,248607.79,34992.89,45183.27,42230.48,6421.2,6305.32,187,206,201
+Hash,6625,1583,5042,76.11,302748.41,251476.02,626910.34,699813.99,195984.85,49127.14,55181.63,6391.02,6528.48,594,585,404

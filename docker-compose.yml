@@ -1,0 +1,39 @@
+services:
+  worker-1:
+    build: ./worker
+    environment:
+      - WORKER_ID=1
+      - WORKER_CONCURRENCY=4
+    networks: [lb_net]
+
+  worker-2:
+    build: ./worker
+    environment:
+      - WORKER_ID=2
+      - WORKER_CONCURRENCY=4
+    networks: [lb_net]
+
+  worker-3:
+    build: ./worker
+    environment:
+      - WORKER_ID=3
+      - WORKER_CONCURRENCY=4
+    networks: [lb_net]
+
+  load-balancer:
+    build: ./load_balancer
+    ports:
+      - "8090:8090"
+    depends_on:
+      - worker-1
+      - worker-2
+      - worker-3
+    volumes:
+      - ./results:/results
+    environment:
+      - REQUEST_TIMEOUT_MS=600000
+    networks: [lb_net]
+
+networks:
+  lb_net:
+    driver: bridge
